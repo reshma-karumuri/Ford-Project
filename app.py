@@ -11,7 +11,7 @@ except:
 st.title("🚗 FORD SHOWROOM")
 st.write("Select Your Car 👇")
 
-# WORKING IMAGE LINKS - anni load avthayi
+# WORKING IMAGE LINKS
 cars = {
     "EcoSport": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80",
     "Mustang": "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=400&q=80",
@@ -21,7 +21,6 @@ cars = {
     "Aspire": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=400&q=80",
 }
 
-# 6 cars ni 2 rows lo chupisthunnam
 names = list(cars.keys())
 for i in range(0, 6, 3):
     c1, c2, c3 = st.columns(3)
