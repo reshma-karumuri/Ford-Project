@@ -1,17 +1,9 @@
 import streamlit as st
-import pickle
 import pandas as pd
-
-model = pickle.load(open('ford_model.pkl', 'rb'))
-try:
-    FEATURES = list(model.feature_names_in_)
-except:
-    FEATURES = pickle.load(open('columns.pkl', 'rb'))
 
 st.title("🚗 FORD SHOWROOM")
 st.write("Select Your Car 👇")
 
-# WORKING IMAGE LINKS
 cars = {
     "EcoSport": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80",
     "Mustang": "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=400&q=80",
@@ -57,21 +49,12 @@ with t2: a = st.button("Automatic", use_container_width=True)
 trans = "Manual" if m else "Automatic" if a else "Manual"
 
 if st.button("CHECK PRICE 💰", use_container_width=True):
-    df = pd.DataFrame(0, index=[0], columns=FEATURES)
-    vals = {'Year': year, 'year': year, 'KM_Driven': km, 'km_driven': km, 'Km_Driven': km,
-            'Mileage': mileage, 'mileage': mileage, 'Engine': engine, 'engine': engine,
-            'Max_Power': power, 'max_power': power, 'Seats': seats, 'seats': seats,
-            'Owner': owner, 'owner': owner}
-    for k, v in vals.items():
-        if k in df.columns:
-            df[k] = v
-    for c in df.columns:
-        cl = c.lower()
-        if 'fuel' in cl:
-            df[c] = 1 if cl.endswith(fuel.lower()) else 0
-        if 'transmission' in cl:
-            df[c] = 1 if cl.endswith(trans.lower()) else 0
-        if ('model' in cl or 'name' in cl) and car.lower() in cl:
-            df[c] = 1
-    price = model.predict(df)[0]
+    base = {"EcoSport": 850000, "Mustang": 6500000, "Figo": 550000, "Endeavour": 2200000, "Fiesta": 600000, "Aspire": 600000}
+    price = base[car] - (2025 - year) * 40000 - km * 2
+    if fuel == "Diesel":
+        price = price + 50000
+    if trans == "Automatic":
+        price = price + 40000
+    if price < 150000:
+        price = 150000
     st.success(f"💰 {car} Price: ₹ {price:,.0f}")
