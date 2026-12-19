@@ -50,7 +50,8 @@ trans = "Manual" if m else "Automatic" if a else "Manual"
 
 if st.button("CHECK PRICE 💰", use_container_width=True):
     base = {"EcoSport": 850000, "Mustang": 6500000, "Figo": 550000, "Endeavour": 2200000, "Fiesta": 600000, "Aspire": 600000}
-    price = base[car] - (2025 - year) * 40000 - km * 2
+    age = 2025 - year
+    price = base[car] * (0.92 ** age) - km * 2
     if fuel == "Diesel":
         price = price + 50000
     if trans == "Automatic":
